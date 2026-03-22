@@ -7,3 +7,13 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+require 'faker'
+10.times do
+  Article.create!(
+    title: Faker::Lorem.sentence(word_count: 5),
+    content: Faker::Lorem.paragraph(sentence_count: 10),
+    created_at: Faker::Time.between(from: 1.year.ago, to: Time.now)
+  )
+end
+
+puts "Successfully generated 10 articles."
